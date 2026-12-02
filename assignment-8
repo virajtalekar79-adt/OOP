@@ -1,0 +1,83 @@
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+// Base class
+class Person {
+protected:
+    string name;
+    int age;
+
+public:
+    void getPersonDetails() {
+        cout << "Enter Name: ";
+        getline(cin, name);
+
+        cout << "Enter Age: ";
+        cin >> age;
+    }
+
+    void displayPersonDetails() {
+        cout << "\nName: " << name;
+        cout << "\nAge: " << age;
+    }
+};
+
+// Derived class
+class Employee : public Person {
+protected:
+    int employeeID;
+    float salary;
+
+public:
+    void getEmployeeDetails() {
+        getPersonDetails();
+
+        cout << "Enter Employee ID: ";
+        cin >> employeeID;
+
+        cout << "Enter Salary: ";
+        cin >> salary;
+    }
+
+    void displayEmployeeDetails() {
+        displayPersonDetails();
+
+        cout << "\nEmployee ID: " << employeeID;
+        cout << "\nSalary: " << salary;
+    }
+};
+
+// Further derived class
+class Manager : public Employee {
+private:
+    string department;
+
+public:
+    void getManagerDetails() {
+        getEmployeeDetails();
+
+        cin.ignore();
+        cout << "Enter Department: ";
+        getline(cin, department);
+    }
+
+    void displayManagerDetails() {
+        displayEmployeeDetails();
+
+        cout << "\nDepartment: " << department;
+    }
+};
+
+int main() {
+    Manager m;
+
+    cout << "Enter Manager Details\n";
+    m.getManagerDetails();
+
+    cout << "\n--- Manager Information ---";
+    m.displayManagerDetails();
+
+    return 0;
+}
