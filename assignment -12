@@ -1,0 +1,45 @@
+
+#include <iostream>
+using namespace std;
+
+// Generic class using template
+template <class T>
+class Data
+{
+    T value;
+
+public:
+    void getData()
+    {
+        cout << "Enter data: ";
+        cin >> value;
+    }
+
+    void displayData()
+    {
+        cout << "Stored Data: " << value << endl;
+    }
+};
+
+int main()
+{
+    // Integer data
+    Data<int> d1;
+    cout << "Integer Data:" << endl;
+    d1.getData();
+    d1.displayData();
+
+    // Decimal data
+    Data<float> d2;
+    cout << "\nDecimal Data:" << endl;
+    d2.getData();
+    d2.displayData();
+
+    // Text data
+    Data<string> d3;
+    cout << "\nText Data:" << endl;
+    d3.getData();
+    d3.displayData();
+
+    return 0;
+}
