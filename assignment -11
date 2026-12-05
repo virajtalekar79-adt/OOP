@@ -1,0 +1,37 @@
+
+#include <iostream>
+using namespace std;
+
+// Generic function using template
+template <class T>
+void swapValues(T &a, T &b)
+{
+    T temp;
+    temp = a;
+    a = b;
+    b = temp;
+}
+
+int main()
+{
+    int employeeID1 = 101, employeeID2 = 102;
+    float room1 = 10.5, room2 = 20.5;
+    int priority1 = 1, priority2 = 3;
+
+    cout << "Before Swapping:" << endl;
+    cout << "Employee IDs: " << employeeID1 << " " << employeeID2 << endl;
+    cout << "Room Numbers: " << room1 << " " << room2 << endl;
+    cout << "Task Priorities: " << priority1 << " " << priority2 << endl;
+
+    // Swapping different data types
+    swapValues(employeeID1, employeeID2);
+    swapValues(room1, room2);
+    swapValues(priority1, priority2);
+
+    cout << "\nAfter Swapping:" << endl;
+    cout << "Employee IDs: " << employeeID1 << " " << employeeID2 << endl;
+    cout << "Room Numbers: " << room1 << " " << room2 << endl;
+    cout << "Task Priorities: " << priority1 << " " << priority2 << endl;
+
+    return 0;
+}
