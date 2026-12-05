@@ -1,0 +1,101 @@
+
+#include <iostream>
+#include <fstream>
+using namespace std;
+
+class Student
+{
+    int rollNo;
+    string name;
+    float marks;
+
+public:
+    void getData()
+    {
+        cout << "Enter Roll Number: ";
+        cin >> rollNo;
+
+        cout << "Enter Student Name: ";
+        cin >> name;
+
+        cout << "Enter Marks: ";
+        cin >> marks;
+    }
+
+    void displayData()
+    {
+        cout << "\nRoll Number: " << rollNo;
+        cout << "\nName: " << name;
+        cout << "\nMarks: " << marks << endl;
+    }
+
+    void saveToFile()
+    {
+        ofstream fout("student.txt", ios::app);
+
+        fout << rollNo << " "
+             << name << " "
+             << marks << endl;
+
+        fout.close();
+
+        cout << "\nStudent record saved successfully!";
+    }
+
+    void readFromFile()
+    {
+        ifstream fin("student.txt");
+
+        if (!fin)
+        {
+            cout << "File not found!";
+            return;
+        }
+
+        cout << "\n--- Student Records ---\n";
+
+        while (fin >> rollNo >> name >> marks)
+        {
+            displayData();
+        }
+
+        fin.close();
+    }
+};
+
+int main()
+{
+    Student s;
+    int choice;
+
+    do
+    {
+        cout << "\n\n1. Add Student Record";
+        cout << "\n2. Display Student Records";
+        cout << "\n3. Exit";
+        cout << "\nEnter your choice: ";
+        cin >> choice;
+
+        switch (choice)
+        {
+            case 1:
+                s.getData();
+                s.saveToFile();
+                break;
+
+            case 2:
+                s.readFromFile();
+                break;
+
+            case 3:
+                cout << "Exiting program...";
+                break;
+
+            default:
+                cout << "Invalid choice!";
+        }
+
+    } while (choice != 3);
+
+    return 0;
+}
