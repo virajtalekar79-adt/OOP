@@ -1,0 +1,108 @@
+
+#include <iostream>
+#include <fstream>
+#include <string>
+using namespace std;
+
+class FileManager
+{
+public:
+    // Create and write file
+    void createFile()
+    {
+        ofstream fout("document.txt", ios::out);
+
+        string data;
+
+        cout << "Enter document content: ";
+        cin.ignore();
+        getline(cin, data);
+
+        fout << data;
+        fout.close();
+
+        cout << "File created successfully!";
+    }
+
+    // Read file
+    void readFile()
+    {
+        ifstream fin("document.txt", ios::in);
+
+        if (!fin)
+        {
+            cout << "File not found!";
+            return;
+        }
+
+        string data;
+
+        cout << "\nDocument Content:\n";
+
+        while (getline(fin, data))
+        {
+            cout << data << endl;
+        }
+
+        fin.close();
+    }
+
+    // Update file by adding content
+    void updateFile()
+    {
+        ofstream fout("document.txt", ios::app);
+
+        string data;
+
+        cout << "Enter new content: ";
+        cin.ignore();
+        getline(cin, data);
+
+        fout << "\n" << data;
+        fout.close();
+
+        cout << "File updated successfully!";
+    }
+};
+
+int main()
+{
+    FileManager f;
+    int choice;
+
+    do
+    {
+        cout << "\n\n1. Create File";
+        cout << "\n2. Read File";
+        cout << "\n3. Update File";
+        cout << "\n4. Exit";
+
+        cout << "\nEnter your choice: ";
+        cin >> choice;
+
+        switch (choice)
+        {
+            case 1:
+                f.createFile();
+                break;
+
+            case 2:
+                f.readFile();
+                break;
+
+            case 3:
+                f.updateFile();
+                break;
+
+            case 4:
+                cout << "Exiting program...";
+                break;
+
+            default:
+                cout << "Invalid choice!";
+        }
+
+    } while (choice != 4);
+
+    return 0;
+}
