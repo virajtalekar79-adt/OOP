@@ -1,0 +1,102 @@
+
+#include <iostream>
+#include <fstream>
+using namespace std;
+
+class Employee
+{
+    int empID;
+    string name;
+    float salary;
+
+public:
+    void getData()
+    {
+        cout << "Enter Employee ID: ";
+        cin >> empID;
+
+        cout << "Enter Employee Name: ";
+        cin >> name;
+
+        cout << "Enter Employee Salary: ";
+        cin >> salary;
+    }
+
+    void displayData()
+    {
+        cout << "\nEmployee ID: " << empID;
+        cout << "\nEmployee Name: " << name;
+        cout << "\nEmployee Salary: " << salary << endl;
+    }
+
+    void saveToFile()
+    {
+        ofstream fout("employee.txt", ios::app);
+
+        fout << empID << " "
+             << name << " "
+             << salary << endl;
+
+        fout.close();
+
+        cout << "\nEmployee record saved successfully!";
+    }
+
+    void readFromFile()
+    {
+        ifstream fin("employee.txt");
+
+        if (!fin)
+        {
+            cout << "File not found!";
+            return;
+        }
+
+        cout << "\n--- Employee Records ---\n";
+
+        while (fin >> empID >> name >> salary)
+        {
+            displayData();
+        }
+
+        fin.close();
+    }
+};
+
+int main()
+{
+    Employee e;
+    int choice;
+
+    do
+    {
+        cout << "\n\n1. Add Employee Record";
+        cout << "\n2. Display Employee Records";
+        cout << "\n3. Exit";
+
+        cout << "\nEnter your choice: ";
+        cin >> choice;
+
+        switch (choice)
+        {
+            case 1:
+                e.getData();
+                e.saveToFile();
+                break;
+
+            case 2:
+                e.readFromFile();
+                break;
+
+            case 3:
+                cout << "Exiting program...";
+                break;
+
+            default:
+                cout << "Invalid choice!";
+        }
+
+    } while (choice != 3);
+
+    return 0;
+}
